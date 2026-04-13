@@ -17,29 +17,6 @@ vim.opt.rtp:prepend(lazypath)
 
 -- add plugins here, of the form {<name>, <options>}
 require("lazy").setup({
-	-- {
-	-- 	"vhyrro/luarocks.nvim",
-	-- 	priority = 1001,
-	-- 	opts = {
-	-- 		rocks = { "magick" },
-	-- 	},
-	-- },
-	-- {"ms-jpq/coq_nvim", branch='coq'},
-	-- {
-	-- 	"https://git.sr.ht/~whynothugo/lsp_lines.nvim",
-	-- 	config = function()
-	-- 		require("lsp_lines").setup()
-	--
-	-- 		-- Disable virtual_text since it's redundant due to lsp_lines
-	-- 		vim.diagnostic.config({
-	-- 			virtual_text = false,
-	-- 		})
-	--
-	-- 		-- use <Leader>l to toggle lsp_lines
-	-- 		vim.keymap.set("", "<Leader>l", require("lsp_lines").toggle, { desc = "Toggle lsp_lines" })
-	-- 	end,
-	-- 	enabled = false,
-	-- },
 	{
 		"nvim-telescope/telescope.nvim",
 		branch = "0.1.x",
@@ -87,11 +64,30 @@ require("lazy").setup({
 		end,
 	},
 	"tpope/vim-fugitive",
+	-- {
+	-- 	-- TODO start using this after you've gotten used to normal nvim
+	-- 	"ThePrimeagen/harpoon",
+	-- 	branch = "harpoon2",
+	-- 	dependencies = { "nvim-lua/plenary.nvim" },
+	-- },
 	{
-		-- TODO start using this after you've gotten used to normal nvim
-		"ThePrimeagen/harpoon",
-		branch = "harpoon2",
-		dependencies = { "nvim-lua/plenary.nvim" },
+		"leath-dub/snipe.nvim",
+		keys = {
+			{
+				"gl",
+				function()
+					require("snipe").open_buffer_menu()
+				end,
+				desc = "Open snipe buffer menu",
+			},
+		},
+		opts = {
+			preselect_current = true,
+			text_align = "file-first",
+			ui = {
+				position = "center",
+			},
+		},
 	},
 	{
 		"nvim-treesitter/nvim-treesitter",
@@ -102,16 +98,6 @@ require("lazy").setup({
 		end,
 	},
 	-- "mbbill/undotree",
-	-- {
-	-- 	'nvim-java/nvim-java',
-	-- 	config = function()
-	-- 		require('java').setup()
-	-- 	end,
-	-- },
-	-- {
-	-- 	'mfussenegger/nvim-jdtls'
-	-- },
-	"neovim/nvim-lspconfig",
 	{
 		"hrsh7th/nvim-cmp",
 		dependencies = {
@@ -131,22 +117,35 @@ require("lazy").setup({
 			"rafamadriz/friendly-snippets",
 		},
 	},
-	-- "SirVer/ultisnips",
-	-- "honza/vim-snippets",
-	-- "mason-org/mason.nvim",
+	"neovim/nvim-lspconfig",
 	{
-		"mason-org/mason-lspconfig.nvim",
+		"mason-org/mason.nvim",
 		opts = {
-			ensure_installed = {
-				"ast_grep",
-				"cssls",
-				"html",
-				"bashls",
-				"lua_ls",
-				"pylsp",
-				"clangd",
+			formatters = {
+				clangformat = {
+					command = "clang-format",
+					args = { "-style=Google" },
+					filetype = true,
+				},
 			},
 		},
+	},
+	{
+		"mason-org/mason-lspconfig.nvim",
+		-- enabled = false,
+		-- need `config=true` or `opts` set for `require(<>).setup(opts)` to be called
+		config = true,
+		-- opts = {
+		-- 	ensure_installed = {
+		-- 		"ast_grep",
+		-- 		"cssls",
+		-- 		"html",
+		-- 		"bashls",
+		-- 		"lua_ls",
+		-- 		"pylsp",
+		-- 		"clangd",
+		-- 	},
+		-- },
 		dependencies = {
 			{
 				"mason-org/mason.nvim",
@@ -164,7 +163,12 @@ require("lazy").setup({
 		},
 	},
 	"mhartington/formatter.nvim",
-	"folke/which-key.nvim",
+	{
+		"folke/which-key.nvim",
+		opts = {
+			preset = "modern",
+		},
+	},
 	"folke/zen-mode.nvim",
 	{
 		"nvim-neo-tree/neo-tree.nvim",
@@ -192,17 +196,30 @@ require("lazy").setup({
 			},
 		},
 	},
-	"nvim-lualine/lualine.nvim",
-	"EdenEast/nightfox.nvim",
-	"lunarvim/Onedarker.nvim",
 	{
-		"catppuccin/nvim",
-		name = "catppuccin",
+		"nvim-lualine/lualine.nvim",
+		opts = {
+			sections = {
+				lualine_b = { "diagnostics" },
+				-- lualine_c = { { "bufnr", separator = "" }, "filename" },
+				lualine_c = { "bufnr", "filename" },
+			},
+			inactive_sections = {
+				-- lualine_c = { { "bufnr", separator = "" }, "filename" },
+				lualine_c = { "bufnr", "filename" },
+			},
+		},
 	},
+	-- "EdenEast/nightfox.nvim",
+	-- "lunarvim/Onedarker.nvim",
+	-- {
+	-- 	"catppuccin/nvim",
+	-- 	name = "catppuccin",
+	-- },
 	"ellisonleao/gruvbox.nvim",
 	{
 		"vidocqh/data-viewer.nvim",
-		opts = {},
+		config = true,
 		dependencies = {
 			"nvim-lua/plenary.nvim",
 			"kkharji/sqlite.lua", -- Optional, sqlite support
@@ -210,24 +227,21 @@ require("lazy").setup({
 		cmd = "DataViewer",
 	},
 	-- "edluffy/hologram.nvim",
-	{
-		"ellisonleao/glow.nvim",
-		cmd = "Glow",
-	},
 	"shaunsingh/solarized.nvim",
-	-- {
-	-- 	"maxmx03/solarized.nvim",
-	-- 	config = function()
-	-- 		vim.o.background = "light"
-	-- 	end,
-	-- },
-	-- "overcache/NeoSolarized",
 	{
 		"numToStr/Comment.nvim",
 		lazy = false,
+		config = function()
+			-- use <C-/> to toggle line comment
+			vim.keymap.set("n", "<C-_>", "gcc", { remap = true, silent = true })
+			vim.keymap.set("v", "<C-_>", "gc", { remap = true, silent = true })
+
+			-- https://github.com/kovidgoyal/kitty/discussions/5554
+			-- kitty terminal doesn't recognize <C-_>, needs <C-/>
+			vim.keymap.set("n", "<C-/>", "gcc", { remap = true, silent = true })
+			vim.keymap.set("v", "<C-/>", "gc", { remap = true, silent = true })
+		end,
 	},
-	-- "mfussenegger/nvim-dap",
-	-- "mfussenegger/nvim-dap-python",
 	"hiphish/rainbow-delimiters.nvim",
 	"jiangmiao/auto-pairs",
 	"lukas-reineke/indent-blankline.nvim",
@@ -279,39 +293,13 @@ require("lazy").setup({
 	},
 	{
 		"MeanderingProgrammer/render-markdown.nvim",
-		-- dependencies = { "nvim-treesitter/nvim-treesitter", "echasnovski/mini.nvim" }, -- if you use the mini.nvim suite
-		-- dependencies = { 'nvim-treesitter/nvim-treesitter', 'echasnovski/mini.icons' }, -- if you use standalone mini plugins
-		dependencies = { "nvim-treesitter/nvim-treesitter", "nvim-tree/nvim-web-devicons" }, -- if you prefer nvim-web-devicons
-		---@module 'render-markdown'
-		---@type render.md.UserConfig
-		opts = {},
-	},
-	-- {
-	-- 	"OXY2DEV/markview.nvim",
-	-- 	lazy = false, -- Recommended
-	-- 	-- ft = "markdown" -- If you decide to lazy-load anyway
-	--
-	-- 	dependencies = {
-	-- 		"nvim-tree/nvim-web-devicons",
-	-- 	},
-	-- 	opts = {
-	-- 		preview = false,
-	-- 	},
-	-- 	-- lower prio than treesitter (default prio is 50) to fix load order
-	-- 	-- https://github.com/OXY2DEV/markview.nvim/issues/365
-	-- 	priority = 49,
-	-- },
-	{
-		"benlubas/molten-nvim",
-		version = "^1.0.0",
-		build = ":UpdateRemotePlugins",
 		dependencies = {
-			"3rd/image.nvim",
+			"nvim-treesitter/nvim-treesitter",
+			"nvim-tree/nvim-web-devicons",
 		},
-		init = function()
-			g.molten_image_provider = "image.nvim"
-			g.molten_output_win_max_height = 20
-		end,
+		opts = {
+			enabled = false,
+		},
 	},
 	{
 		"3rd/image.nvim",
@@ -330,6 +318,7 @@ require("lazy").setup({
 	"lambdalisue/vim-suda",
 	{
 		"kosayoda/nvim-lightbulb",
+		enabled = false,
 		opts = {
 			code_lenses = true,
 			priority = 50,
@@ -364,10 +353,49 @@ require("lazy").setup({
 		"lewis6991/gitsigns.nvim",
 		opts = {
 			sign_priority = 100,
-			current_line_blame = true,
-			current_line_blame_opts = {
-				delay = 10,
+		},
+	},
+	-- "artemave/workspace-diagnostics.nvim",
+	{
+		"nvimdev/lspsaga.nvim",
+		dependencies = {
+			"nvim-treesitter/nvim-treesitter",
+			"nvim-tree/nvim-web-devicons",
+		},
+		opts = {
+			lightbulb = {
+				virtual_text = false,
 			},
 		},
 	},
+	{
+		"mfussenegger/nvim-lint",
+		enabled = false,
+
+		config = function()
+			local lint = require("lint")
+
+			lint.linters_by_ft = {
+				bash = { "shellcheck" },
+				sh = { "shellcheck" },
+			}
+
+			local lint_augroup = vim.api.nvim_create_augroup("lint", { clear = true })
+			vim.api.nvim_create_autocmd({ "BufEnter", "BufWritePost", "InsertLeave" }, {
+				group = lint_augroup,
+				callback = function()
+					lint.try_lint()
+				end,
+			})
+		end,
+	},
+	{
+		"chentoast/marks.nvim",
+		opts = {},
+	},
+	{
+		"fei6409/log-highlight.nvim",
+		opts = {},
+	},
+	"nathangrigg/vim-beancount",
 })

@@ -12,19 +12,19 @@ cmp.setup({
 		end,
 	},
 	mapping = {
-		["<CR>"] = cmp.mapping(function(fallback)
-			if cmp.visible() then
-				if luasnip.expandable() then
-					luasnip.expand()
-				else
-					cmp.confirm({
-						select = true,
-					})
-				end
-			else
-				fallback()
-			end
-		end),
+		-- ["<CR>"] = cmp.mapping(function(fallback)
+		-- 	if cmp.visible() then
+		-- 		if luasnip.expandable() then
+		-- 			luasnip.expand()
+		-- 		else
+		-- 			cmp.confirm({
+		-- 				select = true,
+		-- 			})
+		-- 		end
+		-- 	else
+		-- 		fallback()
+		-- 	end
+		-- end),
 
 		["<Tab>"] = cmp.mapping(function(fallback)
 			if cmp.visible() then
@@ -51,13 +51,14 @@ cmp.setup({
 		["<C-e>"] = cmp.mapping({ i = cmp.mapping.abort(), c = cmp.mapping.close() }),
 		["<C-y>"] = cmp.mapping(cmp.mapping.confirm({ select = true }), { "i", "c" }),
 	},
-	sources = {
+	sources = cmp.config.sources({
 		{ name = "nvim_lsp" },
 		{ name = "nvim_lsp_signature_help" },
 		{ name = "luasnip" },
+		-- { name = "spell" },
+	}, {
 		{ name = "buffer" },
-		{ name = "spell" },
-	},
+	}),
 	window = {
 		documenation = cmp.config.window.bordered(),
 	},

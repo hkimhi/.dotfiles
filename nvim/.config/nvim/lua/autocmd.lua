@@ -1,4 +1,5 @@
 api = vim.api
+global = vim.g
 
 -- start terminal in insert mode
 -- api.nvim_command("autocmd TermOpen * startinsert") -- OLD
@@ -28,7 +29,7 @@ api.nvim_create_autocmd("FileType", {
 	callback = function()
 		vim.opt_local.spell = true
 		vim.opt_local.wrap = true
-		vim.opt_local.foldcolumn = "0"
+		-- vim.opt_local.foldcolumn = "0"
 	end,
 })
 
@@ -94,20 +95,73 @@ api.nvim_create_autocmd("FileType", {
 
 -- lsp stuff
 api.nvim_create_autocmd("LspAttach", {
-	callback = function()
+	callback = function(args)
+		local client = vim.lsp.get_client_by_id(args.data.client_id)
+
 		-- keybindings
 		vim.keymap.set("n", "grD", "<cmd>lua vim.lsp.buf.declaration()<CR>")
 		vim.keymap.set("n", "grd", "<cmd>lua vim.lsp.buf.definition()<CR>")
 		vim.keymap.set("n", "grs", "<cmd>lua vim.lsp.buf.document_symbol()<CR>")
+		vim.keymap.set("n", "<leader>ds", vim.lsp.buf.document_symbol)
+		vim.keymap.set("n", "grw", "<cmd>lua vim.lsp.buf.workspace_symbol<CR>")
+		vim.keymap.set("n", "<leader>ws", vim.lsp.buf.workspace_symbol)
+		-- if client and client.name == "clangd" then
+		-- 	vim.keymap.set("n", "<leader>h", "<cmd>LspClangdSwitchSourceHeader<CR>", { buffer = args.buf })
+		-- end
 
-		-- highlighting
-		api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
-			buffer = 0,
-			command = "lua vim.lsp.buf.document_highlight()",
-		})
-		api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI" }, {
-			buffer = 0,
-			command = "lua vim.lsp.buf.clear_references()",
-		})
+		-- -- highlighting
+		-- if client and client.supports_method("textDocument/documentHighlight") then
+		-- 	local group = vim.api.nvim_create_augroup("highlight_document", { clear = false })
+		-- 	vim.api.nvim_clear_autocmds({ buffer = args.buf, group = group })
+		--
+		-- 	api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
+		-- 		group = group,
+		-- 		buffer = args.buf,
+		-- 		command = "lua vim.lsp.buf.document_highlight()",
+		-- 	})
+		-- 	api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI" }, {
+		-- 		group = group,
+		-- 		buffer = args.buf,
+		-- 		command = "lua vim.lsp.buf.clear_references()",
+		-- 	})
+		-- end
+
+		-- set foldexpr to LSP if supported
+		if client and client.supports_method("textDocument/foldingRange") then
+			local win = vim.api.nvim_get_current_win()
+			vim.wo[win].foldmethod = "expr"
+			vim.wo[win].foldexpr = "v:lua.vim.lsp.foldexpr()"
+		end
 	end,
+})
+
+-- api.nvim_create_autocmd("ColorScheme", {
+-- 	pattern = "*",
+-- 	callback = function()
+-- 		-- disable the default highlight gruop
+-- 		global.conflict_marker_highlight_groups = ''
+--
+-- 		-- include text after begin and end markers
+-- 		global.conflict_marker_begin = '^<<<<<<<\\+ .*$'
+-- 		global.conflict_marker_common_ancestors = '^|||||||\\+ .*$'
+-- 		global.conflict_marker_end   = '^>>>>>>>\\+ .*$'
+--
+-- 		api.nvim_set_hl(0, 'ConflictMarkerBegin', { bg = '#2f7366' })
+-- 		api.nvim_set_hl(0, 'ConflictMarkerOurs', { bg = '#2e5049' })
+-- 		api.nvim_set_hl(0, 'ConflictMarkerTheirs', { bg = '#344f69' })
+-- 		api.nvim_set_hl(0, 'ConflictMarkerEnd', { bg = '#2f628e' })
+-- 		api.nvim_set_hl(0, 'ConflictMarkerCommonAncestorsHunk', { bg = '#754a81' })
+-- 	end
+-- })
+
+-- set files that have _LOCAL_, _REMOTE_, or _BASE_ to readonly. Useful while diffing
+vim.api.nvim_create_autocmd("BufReadPost", {
+  callback = function()
+    local name = vim.api.nvim_buf_get_name(0)
+
+    if name:match("_LOCAL_") or name:match("_REMOTE_") or name:match("_BASE_") then
+      vim.bo.readonly = true
+      vim.bo.modifiable = false
+    end
+  end,
 })

@@ -8,11 +8,18 @@ vim.keymap.set("t", "<esc>", "<C-\\><C-n>")
 -- 	"<cmd>lua require 'telescope'.extensions.file_browser.file_browser()<CR>",
 -- 	{ noremap = true }
 -- )
-vim.keymap.set("n", "<C-Space>", ":Telescope file_browser path=%:p:h select_buffer=true<CR>")
+vim.keymap.set("n", "<C-Space>", "<cmd>Telescope file_browser path=%:p:h select_buffer=true<CR>")
 local builtin = require("telescope.builtin")
+vim.keymap.set("n", "<C-f>", builtin.current_buffer_fuzzy_find, { desc = "Telescope search current buffer" })
 vim.keymap.set("n", "<Leader>ff", builtin.find_files, { desc = "Telescope find files" })
 vim.keymap.set("n", "<leader>fg", builtin.live_grep, { desc = "Telescope live grep" })
-vim.keymap.set("n", "<leader>fb", builtin.buffers, { desc = "Telescope buffers" })
+vim.keymap.set("n", "<leader>fb", "<cmd>Telescope buffers sort_mru=true<CR>", { desc = "Telescope buffers" })
+vim.keymap.set("n", "<leader>fm", "<cmd>Telescope man_pages sections=1,2,3,4,5,6,7,8,9<CR>", { desc = "Telescope man pages" })
+vim.keymap.set("n", "<leader>fo", builtin.lsp_document_symbols, { desc = "Telescope LSP list current buffer symbols" })
+vim.keymap.set("n", "<leader>fO", builtin.lsp_dynamic_workspace_symbols, { desc = "Telescope LSP dynamically list workspace symbols" })
+vim.keymap.set("n", "<leader>fr", builtin.lsp_references, { desc = "Telescope LSP references" })
+vim.keymap.set("n", "<leader>fi", builtin.lsp_incoming_calls , { desc = "Telescope LSP incoming calls" })
+vim.keymap.set("n", "<leader>fI", builtin.lsp_outgoing_calls , { desc = "Telescope LSP outgoing calls" })
 vim.keymap.set("n", "<leader>fh", builtin.help_tags, { desc = "Telescope help tags" })
 vim.keymap.set("n", "<leader>da", builtin.diagnostics, { silent = true, desc = "List diagnostics in all buffers" })
 vim.keymap.set("n", "<leader>dd", function()
@@ -29,15 +36,6 @@ end, { silent = true, desc = "List diagnostics in current buffer" })
 
 -- use <leader>h to open diagnostic float
 vim.keymap.set("n", "<leader>h", ":lua vim.diagnostic.open_float()<CR>", { silent = true })
-
--- use <C-/> to toggle line comment
-vim.keymap.set("n", "<C-_>", "gcc", { remap = true, silent = true })
-vim.keymap.set("v", "<C-_>", "gc", { remap = true, silent = true })
-
--- https://github.com/kovidgoyal/kitty/discussions/5554
--- kitty terminal doesn't recognize <C-_>, needs <C-/>
-vim.keymap.set("n", "<C-/>", "gcc", { remap = true, silent = true })
-vim.keymap.set("v", "<C-/>", "gc", { remap = true, silent = true })
 
 -- don't copy text when deleting by throwing it all into the black hole register ("_)
 -- vim.keymap.set("n", "d", '"_d', { remap = false, silent = true })
@@ -56,4 +54,28 @@ function ToggleVirtualLines()
 	vim.diagnostic.config({ virtual_lines = not current_state })
 end
 
-vim.keymap.set("n", "<leader>r", ":RenderMarkdown toggle<CR>", { silent = true, desc = "Toggle markdown rendering" })
+vim.keymap.set("n", "<leader>r", "<cmd>RenderMarkdown toggle<CR>", { silent = true, desc = "Toggle markdown rendering" })
+
+function ToggleMarkdownImages()
+	if require("image").is_enabled() then
+		require("image").disable()
+	else
+		require("image").enable()
+	end
+end
+
+vim.keymap.set("n", "<leader>i", ":lua ToggleMarkdownImages()<CR>", { silent = true, desc = "Toggle markdown image rendering" })
+
+-- keymaps for conflicts (using nvim as mergetool)
+-- reference (needed because linematch became default on nvim v0.11): https://vi.stackexchange.com/questions/48378/neovim-git-merge-problem
+-- reference to linematch issue on github: https://github.com/neovim/neovim/issues/22696
+vim.keymap.set("n", "<leader>1", function()
+	if vim.o.diff then
+		vim.cmd(":?<<<<<<<?,/>>>>>>>/diffget LOCAL | nohlsearch | let @/=''")
+	end
+end, { silent = true, desc = "diffget LOCAL, overwrite entire hunk" })
+vim.keymap.set("n", "<leader>2", function()
+	if vim.o.diff then
+		vim.cmd(":?<<<<<<<?,/>>>>>>>/diffget REMOTE | nohlsearch | let @/=''")
+	end
+end, { silent = true, desc = "diffget REMOTE, overwrite entire hunk" })
