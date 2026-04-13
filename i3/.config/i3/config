@@ -240,10 +240,10 @@ gaps top 40px
 gaps inner 8px
 
 # default workspaces
-workspace 1 output nonprimary
+workspace 1 output primary
 workspace 2 output primary
-workspace 3 output primary
-workspace 10 output primary
+# workspace 3 output nonprimary
+workspace 10 output nonprimary
 
 # audio controls
 # bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume 0 +5%
@@ -257,3 +257,5 @@ client.focused          #7ff000 #7ff000 #7000f0 #7ff000   #7ff000
 default_border pixel 2
 # bindsym $mod+t border toggle
 
+# don't wrap to other workspaces (extremely useful for tabbed layouts with multiple monitors)
+# focus_wrapping workspace
