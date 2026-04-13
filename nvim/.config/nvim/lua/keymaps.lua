@@ -21,6 +21,8 @@ vim.keymap.set("n", "<leader>fr", builtin.lsp_references, { desc = "Telescope LS
 vim.keymap.set("n", "<leader>fi", builtin.lsp_incoming_calls , { desc = "Telescope LSP incoming calls" })
 vim.keymap.set("n", "<leader>fI", builtin.lsp_outgoing_calls , { desc = "Telescope LSP outgoing calls" })
 vim.keymap.set("n", "<leader>fh", builtin.help_tags, { desc = "Telescope help tags" })
+
+-- diagnostics
 vim.keymap.set("n", "<leader>da", builtin.diagnostics, { silent = true, desc = "List diagnostics in all buffers" })
 vim.keymap.set("n", "<leader>dd", function()
 	builtin.diagnostics({ bufnr = 0 })
@@ -34,15 +36,13 @@ end, { silent = true, desc = "List diagnostics in current buffer" })
 -- use <leader>F to format and write current buffer
 -- vim.keymap.set("n", "<leader>F", ":FormatWrite<CR>", { silent = true })
 
--- use <leader>h to open diagnostic float
-vim.keymap.set("n", "<leader>h", ":lua vim.diagnostic.open_float()<CR>", { silent = true })
-
 -- don't copy text when deleting by throwing it all into the black hole register ("_)
 -- vim.keymap.set("n", "d", '"_d', { remap = false, silent = true })
 -- vim.keymap.set("v", "d", '"_d', { remap = false, silent = true })
 
+vim.keymap.set("n", "<leader>;", ":lua vim.diagnostic.open_float()<CR>", { silent = true, desc = "open diagnostic float" })
 vim.keymap.set("n", "<leader>l", ":lua ToggleVirtualLines()<CR>", { silent = true, desc = "Toggle virtual lines" })
-vim.keymap.set("n", "<leader>;", ":lua ToggleVirtualText()<CR>", { silent = true, desc = "Toggle virtual text" })
+-- vim.keymap.set("n", "<leader>;", ":lua ToggleVirtualText()<CR>", { silent = true, desc = "Toggle virtual text" })
 
 function ToggleVirtualText()
 	local current_state = vim.diagnostic.config().virtual_text

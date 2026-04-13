@@ -80,7 +80,7 @@ api.nvim_create_autocmd("FileType", {
 				return
 			end
 
-			if filetype == "html" or filetype == "htmldjango" then
+			if filetype == "html" or filetype == "htmldjango" or filetype == "conf" then
 				vim.opt_local.foldmethod = "indent"
 			elseif require("nvim-treesitter.parsers").has_parser() then
 				-- set foldmethod to expr if treesitter parser available

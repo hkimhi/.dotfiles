@@ -199,6 +199,11 @@ require("lazy").setup({
 	{
 		"nvim-lualine/lualine.nvim",
 		opts = {
+			options = {
+				disabled_filetypes = {
+					statusline = { "neo-tree" },
+				},
+			},
 			sections = {
 				lualine_b = { "diagnostics" },
 				-- lualine_c = { { "bufnr", separator = "" }, "filename" },
@@ -353,6 +358,39 @@ require("lazy").setup({
 		"lewis6991/gitsigns.nvim",
 		opts = {
 			sign_priority = 100,
+			on_attach = function(bufnr)
+				local gitsigns = require("gitsigns")
+				local function map(mode, lhs, rhs, o)
+					o = o or {}
+					o.buffer = bufnr
+					vim.keymap.set(mode, lhs, rhs, o)
+				end
+
+				-- hunk navigation
+				map("n", "]h", function()
+					gitsigns.nav_hunk("next")
+				end)
+				map("n", "[h", function()
+					gitsigns.nav_hunk("prev")
+				end)
+
+				-- hunk stage
+				map("n", "<leader>hS", gitsigns.stage_buffer, { desc = "stage buffer" })
+				map("n", "<leader>hs", gitsigns.stage_hunk, { desc = "stage hunk" })
+				map("v", "<leader>hs", function()
+					gitsigns.stage_hunk({ vim.fn.line("."), vim.fn.line("v") })
+				end, { desc = "stage hunk(s)" })
+
+				-- hunk reset
+				map("n", "<leader>hR", gitsigns.reset_buffer, { desc = "reset buffer" })
+				map("n", "<leader>hr", gitsigns.stage_hunk, { desc = "reset hunk" })
+				map("v", "<leader>hr", function()
+					gitsigns.reset_hunk({ vim.fn.line("."), vim.fn.line("v") })
+				end, { desc = "reset hunk(s)" })
+
+				map("n", "<leader>hp", gitsigns.preview_hunk, { desc = "preview hunk" })
+				map("n", "<leader>hi", gitsigns.preview_hunk_inline, { desc = "preview hunk inline" })
+			end,
 		},
 	},
 	-- "artemave/workspace-diagnostics.nvim",
