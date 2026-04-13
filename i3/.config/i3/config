@@ -234,6 +234,9 @@ exec --no-startup-id playerctld daemon
 # disable middle moust paste, so goddamn annoying
 exec --no-startup-id xmousepasteblock
 
+# run opensnitch ui
+exec --no-startup-id opensnitch-ui
+
 # gaps
 gaps outer 6px
 gaps top 40px
