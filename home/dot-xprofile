@@ -1,0 +1,7 @@
+#!/bin/sh
+
+# set background
+[ -f "$HOME/.fehbg" ] && . "$HOME/.fehbg"
+
+# set caps to be esc (but shift+caps to be caps)
+setxkbmap -option caps:escape_shifted_capslock

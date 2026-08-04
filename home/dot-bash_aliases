@@ -1,3 +1,10 @@
+alias ls='ls --color=auto'
+alias ll='ls -al'
+alias l='ls -AlF'
+alias grep='grep --color=auto'
+
+alias units='units --history /dev/null'
+alias nc='ncat'
+
 alias speakers='pactl set-sink-port alsa_output.pci-0000_2f_00.4.analog-stereo analog-output-lineout'
 alias headphones='pactl set-sink-port alsa_output.pci-0000_2f_00.4.analog-stereo analog-output-headphones'
-alias nc='ncat'
