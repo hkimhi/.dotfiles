@@ -60,6 +60,8 @@ stty -ixon
 # disable bell sound
 bind 'set bell-style' none
 
+export SSH_AUTH_SOCK=$XDG_RUNTIME_DIR/ssh-agent.sock
+
 # nvm
 source /usr/share/nvm/init-nvm.sh
 

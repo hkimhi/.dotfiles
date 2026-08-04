@@ -2,7 +2,7 @@ SHELL := /bin/bash
 
 APPS := $(patsubst config/%/,%,$(wildcard config/*/))
 #$(info APPS=$(APPS))
-.PHONY: init install all fonts home bin misc etc pics $(APPS)
+.PHONY: all init install apps $(APPS) fonts home bin pics other ly ssh
 
 all: init install
 
@@ -39,7 +39,13 @@ bin:
 pics:
 	ln -sr wallpapers/ ~/Pictures/wallpapers
 
-etc:
-	sudo ln -sr -f etc/ly/config.ini /etc/ly/config.ini
+other: ly ssh
+
+ly:
+	sudo ln -sr -f other/ly/config.ini /etc/ly/config.ini
 	sudo systemctl disable getty@tty2.service
 	sudo systemctl enable ly@tty2.service
+
+ssh:
+	systemctl --user enable ssh-agent.service
+	ln -sr other/ssh-config ~/.ssh/config
