@@ -2,4 +2,3 @@ Session.vim
 .venv/
 __pycache__/
 tmp*
-*.local

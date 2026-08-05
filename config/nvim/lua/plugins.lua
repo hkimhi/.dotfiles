@@ -22,7 +22,6 @@ require("lazy").setup({
 		branch = "0.1.x",
 		dependencies = {
 			"nvim-lua/plenary.nvim",
-			"nvim-telescope/telescope-file-browser.nvim",
 		},
 		opts = {
 			defaults = {
@@ -55,6 +54,10 @@ require("lazy").setup({
 				},
 			},
 		},
+	},
+	{
+		-- dir = "/tmp/tmp.LoiSrU5DHf/telescope-file-browser.nvim",
+		"nvim-telescope/telescope-file-browser.nvim",
 	},
 	{
 		"brenoprata10/nvim-highlight-colors",
@@ -215,12 +218,6 @@ require("lazy").setup({
 			},
 		},
 	},
-	-- "EdenEast/nightfox.nvim",
-	-- "lunarvim/Onedarker.nvim",
-	-- {
-	-- 	"catppuccin/nvim",
-	-- 	name = "catppuccin",
-	-- },
 	"ellisonleao/gruvbox.nvim",
 	{
 		"vidocqh/data-viewer.nvim",
@@ -231,7 +228,6 @@ require("lazy").setup({
 		},
 		cmd = "DataViewer",
 	},
-	-- "edluffy/hologram.nvim",
 	"shaunsingh/solarized.nvim",
 	{
 		"numToStr/Comment.nvim",
@@ -304,6 +300,7 @@ require("lazy").setup({
 		},
 		opts = {
 			enabled = false,
+			file_types = { "markdown" },
 		},
 	},
 	{
@@ -383,7 +380,7 @@ require("lazy").setup({
 
 				-- hunk reset
 				map("n", "<leader>hR", gitsigns.reset_buffer, { desc = "reset buffer" })
-				map("n", "<leader>hr", gitsigns.stage_hunk, { desc = "reset hunk" })
+				map("n", "<leader>hr", gitsigns.reset_hunk, { desc = "reset hunk" })
 				map("v", "<leader>hr", function()
 					gitsigns.reset_hunk({ vim.fn.line("."), vim.fn.line("v") })
 				end, { desc = "reset hunk(s)" })
@@ -393,7 +390,6 @@ require("lazy").setup({
 			end,
 		},
 	},
-	-- "artemave/workspace-diagnostics.nvim",
 	{
 		"nvimdev/lspsaga.nvim",
 		dependencies = {

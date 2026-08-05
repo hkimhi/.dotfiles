@@ -60,7 +60,7 @@ cmp.setup({
 		{ name = "buffer" },
 	}),
 	window = {
-		documenation = cmp.config.window.bordered(),
+		documentation = cmp.config.window.bordered(),
 	},
 	formatting = {
 		fields = { "menu", "abbr", "kind" },

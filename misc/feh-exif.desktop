@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=feh (with EXIF)
+Exec=feh -.d --draw-exif %f
+Type=Application
+Terminal=false
+Categories=Graphics;
+MimeType=image/jpeg;image/png;image/gif;image/webp;image/tiff;
+Icon=image-viewer
+NoDisplay=false

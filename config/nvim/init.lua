@@ -31,3 +31,6 @@ else
 	vim.cmd.colorscheme("solarized")
 	vim.opt.background = "light"
 end ]]
+
+-- vim plugins
+vim.cmd.packadd('termdebug')

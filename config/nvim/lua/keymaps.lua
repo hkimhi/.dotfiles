@@ -8,8 +8,16 @@ vim.keymap.set("t", "<esc>", "<C-\\><C-n>")
 -- 	"<cmd>lua require 'telescope'.extensions.file_browser.file_browser()<CR>",
 -- 	{ noremap = true }
 -- )
-vim.keymap.set("n", "<C-Space>", "<cmd>Telescope file_browser path=%:p:h select_buffer=true<CR>")
+-- vim.keymap.set("n", "<C-Space>", "<cmd>Telescope file_browser path=%:p:h select_buffer=true path_display=truncate<CR>")
 local builtin = require("telescope.builtin")
+
+vim.keymap.set("n", "<C-Space>", function()
+	require("telescope").extensions.file_browser.file_browser({
+		path = "%:p:h",
+		select_buffer = true,
+	})
+end)
+
 vim.keymap.set("n", "<C-f>", builtin.current_buffer_fuzzy_find, { desc = "Telescope search current buffer" })
 vim.keymap.set("n", "<Leader>ff", builtin.find_files, { desc = "Telescope find files" })
 vim.keymap.set("n", "<leader>fg", builtin.live_grep, { desc = "Telescope live grep" })

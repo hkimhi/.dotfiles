@@ -23,3 +23,13 @@ Required tooling:
     * betterlockscreen (on erecura)
 
 * update / automate installation of dependencies (currently only have `__setup/debian.sh`)
+
+# Manual configs
+
+Configs that currently have to be manually entered
+
+## Firefox
+
+Go to `about:config` and set the following keys:
+* ui.prefersReducedMotion = 1
+* general.smoothScroll = true (is set to false after prefersReducedMotion is set to 1)

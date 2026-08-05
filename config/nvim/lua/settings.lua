@@ -5,6 +5,14 @@ global.mapleader = " "
 global.maplocalleader = " "
 global.AutoPairsMultilineClose = 0 -- do NOT JUMP when pressing '}' in insert mode
 
+global.termdebug_config = {
+	variables_window = 1, -- variable window shown on open
+	sign_decimal = 1, -- breakpoints shown in base 10 instead of default base 16
+	wide = 1,
+}
+
+global.clipboard = 'osc52'
+
 vim.scriptencoding = "utf-8"
 -- vim.cmd.colorscheme('catppuccin-frappe')
 -- vim.cmd.colorscheme('catppuccin-macchiato')
@@ -16,6 +24,7 @@ vim.cmd.colorscheme("retrobox")
 -- vim.cmd.colorscheme("gruvbox")
 
 -- vim.treesitter.start()
+vim.treesitter.language.register("ruby", "fortios")
 
 vim.opt.spell = false
 -- vim.opt.spelllang = { "en_ca" }
@@ -32,15 +41,9 @@ opt.shiftwidth = 0 -- Number of spaces to use for each step of (auto)indent.
 opt.tabstop = 4 -- Number of spaces that a <Tab> in the file counts for.
 opt.encoding = "utf-8" -- Sets the character encoding used inside Vim.
 -- opt.fileencoding = "utf-8" -- Sets the character encoding for the file of this buffer.
-opt.ruler = true -- Show the line and column number of the cursor position, separated by a comma.
 -- opt.mouse = "a" -- Enable the use of the mouse. "a" you can use on all modes
 -- opt.mouse = "" -- Disable the use of the mouse
-opt.title = true -- When on, the title of the window will be set to the value of 'titlestring'
-opt.hidden = true -- When on a buffer becomes hidden when it is |abandon|ed
 opt.ttimeoutlen = 0 -- The time in milliseconds that is waited for a key code or mapped key sequence to complete.
-opt.wildmenu = true -- When 'wildmenu' is on, command-line completion operates in an enhanced mode.
-opt.showcmd = true -- Show (partial) command in the last line of the screen. Set this option off if your terminal is slow.
--- opt.showmatch = true -- When a bracket is inserted, briefly jump to the matching one.
 opt.inccommand = "split" -- When nonempty, shows the effects of :substitute, :smagic, :snomagic and user commands with the :command-preview flag as you type.
 opt.splitbelow = true -- default behaviour of a horizontal split is below the current window
 opt.splitright = true -- default behaviour of a vertical split is to the right of the current window
@@ -50,11 +53,12 @@ opt.linebreak = true
 opt.background = "dark"
 opt.completeopt = { "menuone", "noselect", "popup" }
 opt.foldcolumn = "1"
-opt.foldlevel = 1
+opt.foldlevel = 2
 opt.updatetime = 10 -- updatetime for CursorHold events
-opt.signcolumn = "yes:2"
+opt.signcolumn = "auto:2-5"
 opt.pumheight = 8
 opt.showmode = false -- disable showing mode since shown in lualine
+opt.swapfile = false -- disable swapfile
 
 vim.diagnostic.config({
 	virtual_text = false,
@@ -104,12 +108,13 @@ function _G.CustomFoldText()
 	local foldPercentage = string.format("[%.1f%%] ", (foldSize * 1.0) / lineCount * 100)
 
 	local right_gap = 1
-	local expansionStringStart =
-		string.rep(" ", math.max(0, w - vim.fn.strwidth(foldSizeStr .. line .. foldLevelStr .. foldPercentage)) - right_gap)
+	local expansionStringStart = string.rep(
+		" ",
+		math.max(0, w - vim.fn.strwidth(foldSizeStr .. line .. foldLevelStr .. foldPercentage)) - right_gap
+	)
 	local expansionStringEnd = string.rep(" ", right_gap)
 
 	return line .. expansionStringStart .. foldSizeStr .. foldPercentage .. foldLevelStr .. expansionStringEnd
 end
 
 vim.opt.foldtext = "v:lua.CustomFoldText()"
-

@@ -146,6 +146,7 @@ configuration {
 /*	me-select-entry: "MousePrimary";*/
 /*	me-accept-entry: "MouseDPrimary";*/
 /*	me-accept-custom: "Control+MouseDPrimary";*/
+	monitor: -1;
   timeout {
       action: "kb-cancel";
       delay:  0;

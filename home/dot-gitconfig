@@ -1,9 +1,10 @@
 [user]
-	email = hodkimhi@gmail.com
+	email = hkimhi@fortinet.com
 	name = Hod Kimhi
 [alias]
 	logg = log --graph --oneline
 	log2 = log --graph --all --decorate --pretty=format:'%C(auto)%h %d %s%n'
+	log3 = log --graph --all --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) %C(dim white)[%an]%C(reset)%C(auto)%d%C(reset) %C(white)%s%C(reset)'
 [init]
 	defaultBranch = main
 [filter "lfs"]
@@ -15,3 +16,11 @@
 	editor = nvim
 	excludesFile = ~/.gitignore
 	autocrlf = input
+	filemode = false
+	pager = less -S
+; [mergetool "vimdiff"]
+; 	cmd = nvim -u NONE -d $MERGED $LOCAL $BASE $REMOTE -c 'wincmd J | wincmd ='
+; 	layout = (LOCAL,REMOTE) / MERGED
+[merge]
+	tool = nvimdiff
+	; conflictStyle = zdiff3

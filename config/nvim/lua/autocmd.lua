@@ -24,7 +24,7 @@ api.nvim_create_autocmd("BufEnter", {
 -- turn on spell checking, wrapping, and hide fold column for text files
 local spell_group = api.nvim_create_augroup("enable_spell_check", { clear = true })
 api.nvim_create_autocmd("FileType", {
-	pattern = { "text", "markdown", "gitcommit", "latex" },
+	pattern = { "text", "gitcommit", "latex" },
 	group = spell_group,
 	callback = function()
 		vim.opt_local.spell = true

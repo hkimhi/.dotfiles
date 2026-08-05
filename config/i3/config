@@ -14,23 +14,28 @@ set $mod Mod4
 
 # Font for window titles. Will also be used by the bar unless a different font
 # is used in the bar {} block below.
-font pango:monospace 8
+# font pango:monospace 8
 # font pango:monospace 0
 # title_align center
 
 # This font is widely installed, provides lots of unicode glyphs, right-to-left
 # text rendering and scalability on retina/hidpi displays (thanks to pango).
-# font pango:DejaVu Sans Mono 8
+font pango:DejaVu Sans Mono 8
 
 # Start XDG autostart .desktop files using dex. See also
 # https://wiki.archlinux.org/index.php/XDG_Autostart
 exec --no-startup-id dex --autostart --environment i3
 
-# The combination of xss-lock, nm-applet and pactl is a popular choice, so
-# they are included here as an example. Modify as you see fit.
+# screensaver timeout set to 30mins. this will trigger the xss-lock later
+exec_always --no-startup-id xset s 1800 1800
+# dpms turn screen off at 30mins
+exec_always --no-startup-id xset dpms 1800 1800 1800
 
 # xss-lock grabs a logind suspend inhibit lock and will use i3lock to lock the
 # screen before suspend. Use loginctl lock-session to lock your screen.
+
+# listens for screensaver timeout from the `xset s` above, then trigger custom lock.sh (which calls i3lock)
+# --transfer-sleep-lock ensures lock before sleep so computer is not unlocked on wake from sleep
 exec_always --no-startup-id xss-lock --transfer-sleep-lock -- lock.sh
 
 # NetworkManager is the most popular way to manage wireless networks on Linux,
@@ -61,7 +66,7 @@ bindsym $mod+Shift+q kill
 # start dmenu (a program launcher)
 # bindsym $mod+d exec --no-startup-id dmenu_run
 # A more modern dmenu replacement is rofi:
-bindsym $mod+d exec "rofi -modes drun,window -show drun"
+bindsym $mod+d exec "rofi -modes drun,ssh -show drun"
 # bindsym $mod+space exec "rofi -modes recursivebrowser,filebrowser -show recursivebrowser"
 # There also is i3-dmenu-desktop which only displays applications shipping a
 # .desktop file. It is a wrapper around dmenu, so you need that installed.
@@ -192,9 +197,6 @@ bindsym $mod+r mode "resize"
 # start picom
 exec_always --no-startup-id picom -b
 
-# set background image
-exec --no-startup-id feh --bg-scale $HOME/Pictures/wallpapers/rocket-league-dark.jpg
-
 # lock with $mod + backspace
 bindsym $mod+BackSpace exec lock.sh
 
@@ -204,6 +206,10 @@ bindsym $mod+Shift+comma move workspace to output left
 
 # alt+tab for window switching
 bindsym $mod+Tab exec "rofi -show window -modes window"
+
+# $mod+u to run command
+# https://old.reddit.com/r/i3wm/comments/lhilro/execute_a_command_from_rofi/
+# bindsym $mod+u exec "rofi -modes run -show run -run-shell-command 'kitty --hold {cmd}'"
 
 # start polybar
 exec_always --no-startup-id $HOME/.config/polybar/launch.sh
@@ -234,9 +240,6 @@ exec --no-startup-id playerctld daemon
 # disable middle moust paste, so goddamn annoying
 exec --no-startup-id xmousepasteblock
 
-# run opensnitch ui
-exec --no-startup-id opensnitch-ui
-
 # gaps
 gaps outer 6px
 gaps top 40px
@@ -245,7 +248,7 @@ gaps inner 8px
 # default workspaces
 workspace 1 output primary
 workspace 2 output primary
-# workspace 3 output nonprimary
+workspace 9 output nonprimary
 workspace 10 output nonprimary
 
 # audio controls
@@ -255,10 +258,9 @@ workspace 10 output nonprimary
 # colors / borders
 # class                 border  backgr. text    indicator child_border
 client.focused          #7ff000 #7ff000 #7000f0 #7ff000   #7ff000
-# client.focused          #7ff000 #7ff000 #7ff000 #7ff000   #7ff000
 # client.unfocused				#f0e800 #f0e800 #7ff000 #f0e800   #f0e800
 default_border pixel 2
 # bindsym $mod+t border toggle
 
-# don't wrap to other workspaces (extremely useful for tabbed layouts with multiple monitors)
 # focus_wrapping workspace
+mouse_warping none
