@@ -43,7 +43,7 @@ pics:
 	ln -sr wallpapers/ ~/Pictures/wallpapers
 
 ly:
-	sudo ln -sr -f other/ly/config.ini /etc/ly/config.ini
+	sudo ln -sr -f other/ly-config.ini /etc/ly/config.ini
 	sudo systemctl disable getty@tty2.service
 	sudo systemctl enable ly@tty2.service
 
