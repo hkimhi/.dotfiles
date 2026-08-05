@@ -58,7 +58,7 @@ PS1="${txtgrn}[${txtblu}\u${txtylw}@${txtpur}\h ${txtcyn}\W${txtgrn}]${txtrst}\$
 stty -ixon
 
 # disable bell sound
-bind 'set bell-style' none
+bind 'set bell-style none'
 
 export SSH_AUTH_SOCK=$XDG_RUNTIME_DIR/ssh-agent.sock
 
