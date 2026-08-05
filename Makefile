@@ -2,20 +2,23 @@ SHELL := /bin/bash
 
 APPS := $(patsubst config/%/,%,$(wildcard config/*/))
 #$(info APPS=$(APPS))
-.PHONY: all init install apps $(APPS) fonts home bin pics other ly ssh
+.PHONY: all init install apps $(APPS) fonts home bin pics other ly ssh env
 
 all: init install
 
 init:
-	sudo pacman -S --needed git bash kitty nvim i3-wm i3lock picom polybar rofi stow feh xorg xorg-xinit lua luarocks ly brightnessctl npm arandr pulsemixer pavucontrol ripgrep 2>/dev/null
+	sudo pacman -S --needed git bash kitty nvim i3-wm i3lock picom polybar rofi stow feh xorg xorg-xinit lua luarocks ly brightnessctl npm arandr pulsemixer pavucontrol ripgrep tlp tlpui playerctl firefox alsa-utils gnome-themes-extra xss-lock xclip gcc debugedit fakeroot pkgconf bc
 	mkdir -p ~/.config ~/.local/bin ~/Downloads ~/Documents ~/Pictures ~/aur ~/repos
 
-install: fonts home bin pics apps
+install: apps other
 
 apps: $(APPS)
 
 $(APPS):
 	ln -sr config/$@ ~/.config
+
+
+other: ly ssh env bin pics home fonts
 
 fonts:
 	mkdir -p ~/.local/share/fonts
@@ -39,8 +42,6 @@ bin:
 pics:
 	ln -sr wallpapers/ ~/Pictures/wallpapers
 
-other: ly ssh
-
 ly:
 	sudo ln -sr -f other/ly/config.ini /etc/ly/config.ini
 	sudo systemctl disable getty@tty2.service
@@ -49,3 +50,8 @@ ly:
 ssh:
 	systemctl --user enable ssh-agent.service
 	ln -sr other/ssh-config ~/.ssh/config
+
+env:
+	#echo "GTK_THEME=Adwaita:dark" | sudo tee --append /etc/environment
+	gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark'
+	gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
