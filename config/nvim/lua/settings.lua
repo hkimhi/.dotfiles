@@ -59,6 +59,7 @@ opt.signcolumn = "auto:2-5"
 opt.pumheight = 8
 opt.showmode = false -- disable showing mode since shown in lualine
 opt.swapfile = false -- disable swapfile
+opt.winborder = "rounded"
 
 vim.diagnostic.config({
 	virtual_text = false,

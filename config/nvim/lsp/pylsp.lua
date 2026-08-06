@@ -13,4 +13,12 @@ return {
 			},
 		},
 	},
+
+	on_attach = function(client)
+		client.server_capabilities.hoverProvider = false
+		client.server_capabilities.definitionProvider = false
+		client.server_capabilities.referencesProvider = false
+		client.server_capabilities.renameProvider = false
+		-- client.server_capabilities.completionProvider = nil
+	end,
 }
