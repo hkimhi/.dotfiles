@@ -8,7 +8,7 @@ all: init install
 .PHONY: init install
 
 init:
-	sudo pacman -S --needed git bash kitty nvim i3-wm i3lock picom polybar rofi stow feh xorg xorg-xinit lua luarocks ly brightnessctl npm arandr pulsemixer pavucontrol ripgrep tlp tlpui playerctl firefox alsa-utils gnome-themes-extra xss-lock xclip gcc debugedit fakeroot pkgconf bc
+	sudo pacman -S --needed git bash kitty nvim i3-wm i3lock picom polybar rofi stow feh xorg xorg-xinit lua luarocks ly brightnessctl npm arandr pulsemixer pavucontrol ripgrep tlp tlpui playerctl firefox alsa-utils gnome-themes-extra xss-lock xclip gcc debugedit fakeroot pkgconf bc tmux
 	mkdir -p ~/.config ~/.local/bin ~/Downloads ~/Documents ~/Pictures ~/aur ~/repos
 
 install: apps other
@@ -46,7 +46,7 @@ fonts:
 	cp fonts/*.ttf ~/.local/share/fonts
 	fc-cache -f -v
 
-home: git bash x11 profile
+home: git bash x11 profile tmux
 .PHONY: git bash x11 profile
 
 git:
@@ -63,3 +63,6 @@ x11:
 
 profile:
 	ln -sr home/dot-profile ~/.profile
+
+tmux:
+	ln -sr home/dot-tmux.conf ~/.tmux.conf
