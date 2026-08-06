@@ -12,7 +12,7 @@ lang_notificaton_shutdown="A power off request has been sent. The computer shoul
 
 selected=$(
     printf "%s\n%s\n%s\n%s\n%s\n" \
-        "$txt_lock" "$txt_logout" "$txt_sleep" "$txt_reboot" "$txt_shutdown"   | 
+        "$txt_lock" "$txt_logout" "$txt_sleep" "$txt_reboot" "$txt_shutdown"   |
     rofi -dmenu -p "powermenu" -lines 5
 )
 

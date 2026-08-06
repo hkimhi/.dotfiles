@@ -1,6 +1,6 @@
 -- original config copied from: https://old.reddit.com/r/neovim/comments/ug2v0n/finally_found_a_good_replacement_for_startify/
 
-local header_art = 
+local header_art =
 [[
  ╭╮╭┬─╮╭─╮┬  ┬┬╭┬╮
  │││├┤ │ │╰┐┌╯││││
@@ -14,9 +14,9 @@ require('mini.sessions').setup({
   -- Whether to write current session before quitting Neovim
   autowrite = false,
   -- Directory where global sessions are stored (use `''` to disable)
-  directory =  '', 
+  directory =  '',
   -- File for local session (use `''` to disable)
-  file = 'session.vim' 
+  file = 'session.vim'
 })
 
 -- setup mini.starter
