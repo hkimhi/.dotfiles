@@ -2,7 +2,8 @@
 
 time_format="%H:%M"
 # time_pos="960+w:300"
-time_pos="960:300"
+# time_pos="960:300"
+time_pos="w/2:h/4"
 date_format="(%A) %b %d, %Y"
 # indicator_pos="60+w:h-60"
 indicator_pos="60:h-60"

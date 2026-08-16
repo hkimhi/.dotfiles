@@ -8,8 +8,9 @@ all: init install
 .PHONY: init install
 
 init:
-	sudo pacman -S --needed git bash kitty nvim i3-wm i3lock picom polybar rofi stow feh xorg xorg-xinit lua luarocks ly brightnessctl npm arandr pulsemixer pavucontrol ripgrep tlp tlpui playerctl firefox alsa-utils gnome-themes-extra xss-lock xclip gcc debugedit fakeroot pkgconf bc tmux
+	sudo pacman -S --needed git bash kitty nvim i3-wm picom polybar rofi stow feh xorg xorg-xinit lua luarocks ly brightnessctl npm arandr pulsemixer pavucontrol ripgrep tlp tlpui playerctl firefox alsa-utils gnome-themes-extra xss-lock xclip gcc debugedit fakeroot pkgconf bc tmux
 	mkdir -p ~/.config ~/.local/bin ~/Downloads ~/Documents ~/Pictures ~/aur ~/repos
+	@echo "Make sure to install i3lock-color from the AUR (or elsewhere)!"
 
 install: apps other
 
