@@ -1,6 +1,6 @@
 SHELL := /bin/bash
 
-APPS := $(patsubst config/%/,%,$(wildcard config/*/))
+APPS := $(notdir $(wildcard config/*))
 #$(info APPS=$(APPS))
 .PHONY: all apps $(APPS) other
 
