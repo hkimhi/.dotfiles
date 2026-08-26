@@ -26,10 +26,11 @@ font pango:DejaVu Sans Mono 8
 # https://wiki.archlinux.org/index.php/XDG_Autostart
 exec --no-startup-id dex --autostart --environment i3
 
-# screensaver timeout set to 30mins. this will trigger the xss-lock later
-exec_always --no-startup-id xset s 1800 1800
-# dpms turn screen off at 30mins
-exec_always --no-startup-id xset dpms 1800 1800 1800
+# screensaver timeout disabled, will trigger lock manually via xidlehook.sh script
+exec_always --no-startup-id xset s off
+# dpms disabled, will trigger dpms manually via xidlehook.sh
+exec_always --no-startup-id xset -dpms
+exec_always --no-startup-id xidlehook.sh
 
 # xss-lock grabs a logind suspend inhibit lock and will use i3lock to lock the
 # screen before suspend. Use loginctl lock-session to lock your screen.
