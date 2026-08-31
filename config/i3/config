@@ -263,6 +263,7 @@ client.focused          #7ff000 #7ff000 #7000f0 #7ff000   #7ff000
 # client.unfocused				#f0e800 #f0e800 #7ff000 #f0e800   #f0e800
 default_border pixel 2
 # bindsym $mod+t border toggle
+default_floating_border pixel 2
 
 # focus_wrapping workspace
 mouse_warping none
