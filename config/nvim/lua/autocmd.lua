@@ -117,7 +117,7 @@ api.nvim_create_autocmd("LspAttach", {
 		-- end
 
 		-- set foldexpr to LSP if supported
-		if client and client.supports_method("textDocument/foldingRange") then
+		if client and client:supports_method("textDocument/foldingRange") then
 			local win = vim.api.nvim_get_current_win()
 			vim.wo[win].foldmethod = "expr"
 			vim.wo[win].foldexpr = "v:lua.vim.lsp.foldexpr()"
