@@ -40,20 +40,6 @@ api.nvim_create_autocmd("FileType", {
 -- 	command = ":FormatWrite",
 -- })
 
--- calls `vim.treesitter.start()` on launch to allow for real-time rainbow-delimiters
--- https://github.com/HiPhish/rainbow-delimiters.nvim/issues/2
--- api.nvim_create_autocmd("VimEnter", { command = "lua vim.treesitter.start()" })
--- HACK: temporary fix to ensure rainbow delimiters are highlighted in real-time
-vim.api.nvim_create_autocmd("BufRead", {
-	desc = "Ensure treesitter is initialized???",
-	callback = function()
-		-- if this fails then it means no parser is available for current buffer
-		if pcall(vim.treesitter.start) then
-			vim.treesitter.start()
-		end
-	end,
-})
-
 -- autocompletion from LSP
 api.nvim_create_autocmd("LspAttach", {
 	callback = function(ev)
@@ -64,32 +50,36 @@ api.nvim_create_autocmd("LspAttach", {
 	end,
 })
 
--- set foldexpr to expression if possible
--- https://stackoverflow.com/questions/77220511/neovim-fold-code-with-foldmethod-syntax-or-foldmethod-expr-depending-on-tre
+-- Start treesitter, set foldexpr to treesitter
+api.nvim_create_autocmd("FileType", {
+	callback = function()
+		pcall(vim.treesitter.start)
+		vim.opt_local.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+	end,
+})
+
+-- configure folding, using treesitter when possible
 api.nvim_create_autocmd("FileType", {
 	callback = function()
 		local filetype = vim.bo.filetype
 
-		-- defer setting foldmethod until end of event loop
-		-- mainly useful for `foldmethod=syntax` -> before this was
-		-- running before syntax was set so no folds were being generated
-		vim.schedule(function()
-			-- hide foldcolumn on certain buffers
-			if filetype == "help" then
-				vim.opt_local.foldcolumn = "0"
-				return
-			end
+		if filetype == "help" then
+			vim.opt_local.foldcolumn = "0"
+			return
+		end
 
-			if filetype == "html" or filetype == "htmldjango" or filetype == "conf" then
-				vim.opt_local.foldmethod = "indent"
-			elseif require("nvim-treesitter.parsers").has_parser() then
-				-- set foldmethod to expr if treesitter parser available
-				vim.opt_local.foldmethod = "expr"
-			else
-				-- default to syntax
-				vim.opt_local.foldmethod = "syntax"
-			end
-		end)
+		if filetype == "html" or filetype == "htmldjango" or filetype == "conf" then
+			vim.opt_local.foldmethod = "indent"
+			return
+		end
+
+		local lang = vim.treesitter.language.get_lang(filetype)
+
+		if lang and vim.treesitter.language.add(lang) then
+			vim.opt_local.foldmethod = "expr"
+		else
+			vim.opt_local.foldmethod = "syntax"
+		end
 	end,
 })
 
