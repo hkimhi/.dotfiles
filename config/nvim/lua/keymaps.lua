@@ -1,6 +1,12 @@
 -- use 'esc' to exit insert mode in terminal
 vim.keymap.set("t", "<esc>", "<C-\\><C-n>")
 
+-- disable middle-mouse click completely
+vim.keymap.set({"n", "i", "v", "c"}, "<MiddleMouse>", "<Nop>")
+vim.keymap.set({"n", "i", "v", "c"}, "<2-MiddleMouse>", "<Nop>")
+vim.keymap.set({"n", "i", "v", "c"}, "<3-MiddleMouse>", "<Nop>")
+vim.keymap.set({"n", "i", "v", "c"}, "<4-MiddleMouse>", "<Nop>")
+
 -- use fb to enter file browser
 -- vim.api.nvim_set_keymap(
 -- 	"n",
