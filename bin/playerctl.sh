@@ -9,14 +9,18 @@ font_icons=5
 font_play=6
 font=7
 
-status=$(playerctl status 2>/dev/null)
+status=$(timeout 0.2s playerctl status 2>/dev/null)
+if [[ -z "$status" ]]; then
+	echo ""
+	exit 0
+fi
 
 
 title_format="{{ trunc(title, $max_len) }}"  # need this separate to pass in $max_len
-title="%{T$font}$(playerctl metadata --format "$title_format" 2> /dev/null)"
+title="%{T$font}$(timeout 0.2s playerctl metadata --format "$title_format" 2> /dev/null)"
 # title="${title/%…/...}" # replace ellipses from playerctl truncate with three periods
 
-progress="%{T$font}$(playerctl metadata --format '{{ duration(position) }} / {{ duration(mpris:length) }}' 2> /dev/null)"
+progress="%{T$font}$(timeout 0.2s playerctl metadata --format '{{ duration(position) }} / {{ duration(mpris:length) }}' 2> /dev/null)"
 
 icon_prev="%{T$font_icons}%{A1:playerctl previous:}%{A}%{T-}"
 icon_next="%{T$font_icons}%{A1:playerctl next:}%{A}%{T-}"
@@ -28,8 +32,4 @@ else
 fi
 
 format_str="$icon_prev $icon_action $icon_next $title ($progress)"
-if [[ $status == "" ]]; then
-	echo ""
-else
-	echo "%{F#FFFFFF}%{T$font} $format_str"
-fi
+echo "%{F#FFFFFF}%{T$font} $format_str"
