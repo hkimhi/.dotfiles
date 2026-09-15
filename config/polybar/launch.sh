@@ -13,7 +13,7 @@ if type "xrandr" > /dev/null 2>&1; then
 		primary=$(echo $line | grep "primary")
 
 		# if $primary defined, substitue '-systray'
-		MONITOR=$monitor polybar --reload "bar1${primary:+"-systray"}" 2>&1 | tee -a /tmp/polybar_"$m".log & disown
+		MONITOR=$monitor polybar --reload "bar1${primary:+"-systray"}" 2>&1 | tee -a /tmp/polybar_"$monitor".log & disown
 	done
 else
 	# single monitor fallback if can't find xrandr or something
