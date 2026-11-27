@@ -11,7 +11,7 @@ global.termdebug_config = {
 	wide = 1,
 }
 
-global.clipboard = 'osc52'
+-- global.clipboard = 'osc52'
 
 vim.scriptencoding = "utf-8"
 -- vim.cmd.colorscheme('catppuccin-frappe')
