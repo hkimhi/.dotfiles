@@ -1,5 +1,11 @@
 SHELL := /bin/bash
 
+# manual list for XORG, because don't want to pull deprecated video drivers (xf86-video-vesa). default modesetting driver is good
+XORG_PACKAGES := xorg-server xorg-xinit xf86-input-libinput xorg-xrandr xorg-xset xorg-xsetroot xorg-xauth xorg-xinput xorg-xprop xorg-xwininfo xorg-xrdb xorg-xkbcomp xorg-setxkbmap xorg-xev xorg-xkill xorg-xmodmap
+SYSTEM_PACKAGES := $(XORG_PACKAGES) ly tlp alsa-utils wireless-regdb
+BUILD_PACKAGES := gcc debugedit fakeroot pkgconf
+USER_PACKAGES := git bash kitty nvim i3-wm picom polybar rofi stow feh lua luarocks brightnessctl npm arandr pulsemixer pavucontrol ripgrep tlpui playerctl firefox xss-lock xclip bc tmux which xdg-utils tree gnome-themes-extra
+
 APPS := $(notdir $(wildcard config/*))
 #$(info APPS=$(APPS))
 .PHONY: all apps $(APPS) other
@@ -8,7 +14,7 @@ all: init install
 .PHONY: init install
 
 init:
-	sudo pacman -S --needed git bash kitty nvim i3-wm picom polybar rofi stow feh xorg xorg-xinit lua luarocks ly brightnessctl npm arandr pulsemixer pavucontrol ripgrep tlp tlpui playerctl firefox alsa-utils gnome-themes-extra xss-lock xclip gcc debugedit fakeroot pkgconf bc tmux wireless-regdb xdg-utils which tree
+	sudo pacman -S --needed $(SYSTEM_PACKAGES) $(BUILD_PACKAGES) $(USER_PACKAGES)
 	@echo ""
 	mkdir -p ~/.config ~/.local/bin ~/Downloads ~/Documents ~/Pictures ~/aur ~/repos
 	@echo "Make sure to install i3lock-color and xidlehook from the AUR (or elsewhere)!"
