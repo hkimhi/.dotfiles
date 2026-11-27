@@ -155,3 +155,12 @@ vim.api.nvim_create_autocmd("BufReadPost", {
     end
   end,
 })
+
+-- set c & cpp / headers (see c_syntax_for_h) to include architecture include
+-- hardcoded to x86_64-linux-gnu cause that's all I currently use on all my machines
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = {'c', 'cpp'},
+	callback = function()
+		vim.opt_local.path:append("/usr/include/x86_64-linux-gnu")
+	end,
+})
