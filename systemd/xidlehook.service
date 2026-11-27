@@ -1,0 +1,13 @@
+[Unit]
+Description=Automatic Screen Locker
+
+[Service]
+Type=simple
+Environment=DISPLAY=:0
+Environment="PATH=%h/.local/bin:/usr/local/bin:/usr/bin"
+# PATH so that lock.sh can be found in xidlehook, and i3lock can be found in lock.sh
+ExecStart=%h/.local/bin/xidlehook.sh
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

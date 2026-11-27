@@ -7,11 +7,16 @@ time_pos="w/2:h/4"
 date_format="(%A) %b %d, %Y"
 # indicator_pos="60+w:h-60"
 indicator_pos="60:h-60"
-image="/home/hod/Pictures/wallpapers/rocket-league-light.png"
-# image="/home/hod/Pictures/wallpapers/cypress-bowl-lookout.jpg"
+image="$HOME/Pictures/wallpapers/rocket-league-light.png"
+# image="$HOME/Pictures/wallpapers/cypress-bowl-lookout.jpg"
+
+if [[ ! -f "$image" ]]; then
+    echo "Lock screen wallpaper not found: $image" >&2
+    exit 1
+fi
 
 # --no-verify \
-i3lock \
+exec /usr/bin/i3lock \
 	-Li "$image" \
 	-k \
 	--indicator \

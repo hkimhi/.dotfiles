@@ -20,8 +20,8 @@ apps: $(APPS)
 $(APPS):
 	ln -sr config/$@ ~/.config
 
-other: ly ssh env bin pics fonts home
-.PHONY: ly ssh env bin pics fonts
+other: ly ssh env bin pics fonts home systemd
+.PHONY: ly ssh env bin pics fonts systemd
 
 ly:
 	sudo ln -sr -f other/ly-config.ini /etc/ly/config.ini
@@ -47,6 +47,12 @@ fonts:
 	mkdir -p ~/.local/share/fonts
 	cp fonts/*.ttf ~/.local/share/fonts
 	fc-cache -f -v
+
+systemd:
+	mkdir -p ~/.config/systemd/user
+	ln -sr systemd/xidlehook.service ~/.config/systemd/user/xidlehook.service
+	systemctl --user daemon-reload
+	systemctl --user enable --now xidlehook.service
 
 home: git bash x11 profile tmux
 .PHONY: git bash x11 profile

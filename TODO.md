@@ -13,3 +13,10 @@
     * betterlockscreen (on erecura)
 
 * update / automate installation of dependencies (currently only have `__setup/debian.sh`)
+
+* lock.sh - $image should point to a default file (e.g. "$HOME/Pictures/wallpapers/lock-screen") which is symlinked on each machine, so that lock.sh is fully portable
+    * e.g. on falayna, "$HOME/Pictures/wallpapers/lock-screen" -> "$HOME/Pictures/wallpapers/rocket-league-light.png"
+    * e.g. on erecura, "$HOME/Pictures/wallpapers/lock-screen" -> "$HOME/Pictures/wallpapers/cypress-bowl-lookout.jpg"
+
+* look into more systemd services for stuff that shouldn't be run from i3wm itself
+    * already moved xidlehook, for example

@@ -26,18 +26,18 @@ font pango:DejaVu Sans Mono 8
 # https://wiki.archlinux.org/index.php/XDG_Autostart
 exec --no-startup-id dex --autostart --environment i3
 
-# screensaver timeout disabled, will trigger lock manually via xidlehook.sh script
-exec_always --no-startup-id xset s off
-# dpms disabled, will trigger dpms manually via xidlehook.sh
-exec_always --no-startup-id xset -dpms
-exec_always --no-startup-id xidlehook.sh
+# screensaver timeout disabled, idle lock triggered via xidlehook.service systemd user service
+exec --no-startup-id xset s off
+# dpms disabled, will trigger dpms manually via xidlehook.service
+exec --no-startup-id xset -dpms
 
 # xss-lock grabs a logind suspend inhibit lock and will use i3lock to lock the
 # screen before suspend. Use loginctl lock-session to lock your screen.
 
-# listens for screensaver timeout from the `xset s` above, then trigger custom lock.sh (which calls i3lock)
-# --transfer-sleep-lock ensures lock before sleep so computer is not unlocked on wake from sleep
-exec_always --no-startup-id xss-lock --transfer-sleep-lock -- lock.sh
+# listens for logind suspend events and locks the screen before suspend
+# --transfer-sleep-lock ensures the screen stays locked until the lock is acquired
+# preventing computer from being unlocked on wake from suspend
+exec --no-startup-id xss-lock --transfer-sleep-lock -- lock.sh
 
 # NetworkManager is the most popular way to manage wireless networks on Linux,
 # and nm-applet is a desktop environment-independent system tray GUI for it.
