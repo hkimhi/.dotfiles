@@ -28,7 +28,7 @@ vim.keymap.set("n", "<C-f>", builtin.current_buffer_fuzzy_find, { desc = "Telesc
 vim.keymap.set("n", "<Leader>ff", builtin.find_files, { desc = "Telescope find files" })
 vim.keymap.set("n", "<leader>fg", builtin.live_grep, { desc = "Telescope live grep" })
 vim.keymap.set("n", "<leader>fb", "<cmd>Telescope buffers sort_mru=true<CR>", { desc = "Telescope buffers" })
-vim.keymap.set("n", "<leader>fm", "<cmd>Telescope man_pages sections=1,2,3,4,5,6,7,8,9<CR>", { desc = "Telescope man pages" })
+vim.keymap.set("n", "<leader>fm", "<cmd>Telescope man_pages sections=ALL<CR>", { desc = "Telescope man pages" })
 vim.keymap.set("n", "<leader>fo", builtin.lsp_document_symbols, { desc = "Telescope LSP list current buffer symbols" })
 vim.keymap.set("n", "<leader>fO", builtin.lsp_dynamic_workspace_symbols, { desc = "Telescope LSP dynamically list workspace symbols" })
 vim.keymap.set("n", "<leader>fr", builtin.lsp_references, { desc = "Telescope LSP references" })
