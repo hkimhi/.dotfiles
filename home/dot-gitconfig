@@ -3,8 +3,8 @@
 	name = Hod Kimhi
 [alias]
 	logg = log --graph --oneline
-	log2 = log --graph --all --decorate --pretty=format:'%C(auto)%h %d %s%n'
-	log3 = log --graph --all --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) %C(dim white)[%an]%C(reset)%C(auto)%d%C(reset) %C(white)%s%C(reset)'
+	log2 = log --graph --decorate --pretty=format:'%C(auto)%h %d %s%n'
+	log3 = log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) %C(dim white)[%an]%C(reset)%C(auto)%d%C(reset) %C(white)%s%C(reset)'
 [init]
 	defaultBranch = main
 [filter "lfs"]
