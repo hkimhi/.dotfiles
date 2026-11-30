@@ -27,7 +27,7 @@ $(APPS):
 	ln -sr config/$@ ~/.config
 
 other: ly ssh env bin pics fonts home systemd
-.PHONY: ly ssh env bin pics fonts systemd
+.PHONY: ly ssh env bin pics fonts home systemd
 
 ly:
 	sudo ln -sr -f other/ly-config.ini /etc/ly/config.ini
@@ -62,7 +62,7 @@ systemd:
 	systemctl --user enable --now xidlehook.service
 
 home: git bash x11 profile tmux
-.PHONY: git bash x11 profile
+.PHONY: git bash x11 profile tmux
 
 git:
 	ln -sr home/dot-gitconfig ~/.gitconfig
