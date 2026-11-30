@@ -61,8 +61,8 @@ systemd:
 	systemctl --user daemon-reload
 	systemctl --user enable --now xidlehook.service
 
-home: git bash x11 profile tmux
-.PHONY: git bash x11 profile tmux
+home: git bash x11 profile tmux applications
+.PHONY: git bash x11 profile tmux applications
 
 git:
 	ln -sr home/dot-gitconfig ~/.gitconfig
@@ -81,3 +81,6 @@ profile:
 
 tmux:
 	ln -sr home/dot-tmux.conf ~/.tmux.conf
+
+applications:
+	ln -sr misc/feh-exif.desktop ~/.local/share/applications/feh-exif.desktop
