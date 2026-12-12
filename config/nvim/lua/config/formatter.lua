@@ -67,6 +67,15 @@ require("formatter").setup({
 			end,
 		},
 
+		json = {
+			function()
+				return {
+					exe = "fixjson",
+					stdin = true,
+				}
+			end,
+		},
+
 		-- Use the special "*" filetype for defining formatter configurations on
 		-- any filetype
 		["*"] = {
