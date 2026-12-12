@@ -1,5 +1,5 @@
-api = vim.api
-global = vim.g
+local api = vim.api
+local global = vim.g
 
 -- start terminal in insert mode
 -- api.nvim_command("autocmd TermOpen * startinsert") -- OLD
@@ -14,24 +14,22 @@ api.nvim_create_autocmd("TermOpen", {
 })
 
 -- set filetype of *.geojson as 'json'
-api.nvim_create_augroup("filetype_geojson", { clear = true })
-api.nvim_create_autocmd("BufEnter", {
-	group = "filetype_geojson",
-	pattern = "*.geojson",
+api.nvim_create_autocmd("FileType", {
+	pattern = "geojson",
 	command = "set filetype=json",
 })
 
 -- turn on spell checking, wrapping, and hide fold column for text files
-local spell_group = api.nvim_create_augroup("enable_spell_check", { clear = true })
-api.nvim_create_autocmd("FileType", {
-	pattern = { "text", "gitcommit", "latex" },
-	group = spell_group,
-	callback = function()
-		vim.opt_local.spell = true
-		vim.opt_local.wrap = true
-		-- vim.opt_local.foldcolumn = "0"
-	end,
-})
+-- local spell_group = api.nvim_create_augroup("enable_spell_check", { clear = true })
+-- api.nvim_create_autocmd("FileType", {
+-- 	pattern = { "text", "markdown", "gitcommit", "latex" },
+-- 	group = spell_group,
+-- 	callback = function()
+-- 		vim.opt_local.spell = true
+-- 		vim.opt_local.wrap = true
+-- 		-- vim.opt_local.foldcolumn = "0"
+-- 	end,
+-- })
 
 -- format on write
 -- api.nvim_create_augroup("__formatter__", { clear = true })
@@ -60,26 +58,29 @@ api.nvim_create_autocmd("FileType", {
 
 -- configure folding, using treesitter when possible
 api.nvim_create_autocmd("FileType", {
-	callback = function()
-		local filetype = vim.bo.filetype
+	callback = function(args)
+		local filetype = args.match
 
-		if filetype == "help" then
-			vim.opt_local.foldcolumn = "0"
-			return
-		end
+        -- hide foldcolumn on certain buffers
+        if filetype == "help" then
+            vim.wo.foldcolumn = "0"
+            return
+        end
 
-		if filetype == "html" or filetype == "htmldjango" or filetype == "conf" then
-			vim.opt_local.foldmethod = "indent"
-			return
-		end
+        if filetype == "html" or filetype == "htmldjango" or filetype == "conf" then
+            vim.wo.foldmethod = "indent"
+            return
+        end
 
-		local lang = vim.treesitter.language.get_lang(filetype)
+        local has_treesitter = pcall(vim.treesitter.get_parser, args.buf)
+        if has_treesitter then
+            vim.wo.foldmethod = "expr"
+            vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+            return
+        end
 
-		if lang and vim.treesitter.language.add(lang) then
-			vim.opt_local.foldmethod = "expr"
-		else
-			vim.opt_local.foldmethod = "syntax"
-		end
+        -- default to syntax
+        vim.wo.foldmethod = "syntax"
 	end,
 })
 
@@ -100,7 +101,7 @@ api.nvim_create_autocmd("LspAttach", {
 		-- end
 
 		-- -- highlighting
-		-- if client and client.supports_method("textDocument/documentHighlight") then
+		-- if client and client:supports_method("textDocument/documentHighlight") then
 		-- 	local group = vim.api.nvim_create_augroup("highlight_document", { clear = false })
 		-- 	vim.api.nvim_clear_autocmds({ buffer = args.buf, group = group })
 		--
@@ -146,12 +147,12 @@ api.nvim_create_autocmd("LspAttach", {
 
 -- set files that have _LOCAL_, _REMOTE_, or _BASE_ to readonly. Useful while diffing
 vim.api.nvim_create_autocmd("BufReadPost", {
-  callback = function()
-    local name = vim.api.nvim_buf_get_name(0)
+  callback = function(args)
+    local name = vim.api.nvim_buf_get_name(args.buf)
 
     if name:match("_LOCAL_") or name:match("_REMOTE_") or name:match("_BASE_") then
-      vim.bo.readonly = true
-      vim.bo.modifiable = false
+      vim.bo[args.buf].readonly = true
+      vim.bo[args.buf].modifiable = false
     end
   end,
 })
