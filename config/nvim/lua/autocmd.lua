@@ -19,6 +19,12 @@ api.nvim_create_autocmd("FileType", {
 	command = "set filetype=json",
 })
 
+-- set commenstring for beancount files
+api.nvim_create_autocmd("FileType", {
+    pattern = { "beancount", "bean" },
+    command = "set commentstring=;\\ %s"
+})
+
 -- turn on spell checking, wrapping, and hide fold column for text files
 -- local spell_group = api.nvim_create_augroup("enable_spell_check", { clear = true })
 -- api.nvim_create_autocmd("FileType", {
