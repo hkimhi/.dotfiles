@@ -428,5 +428,8 @@ require("lazy").setup({
 		"fei6409/log-highlight.nvim",
 		opts = {},
 	},
-	"nathangrigg/vim-beancount",
+	{
+		"nathangrigg/vim-beancount",
+		enabled = false,
+	}
 })
