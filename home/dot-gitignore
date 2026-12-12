@@ -1,4 +1,7 @@
 Session.vim
 .venv/
+.venv*/
 __pycache__/
 tmp*
+*.local
+.nvim.lua
