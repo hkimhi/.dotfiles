@@ -96,6 +96,16 @@ require("lazy").setup({
 		"nvim-treesitter/nvim-treesitter",
 		lazy = false,
 		build = ":TSUpdate",
+		config = function()
+			-- vim.o.foldexpr=nvim_treesitter#foldexpr()
+			vim.cmd("set foldexpr=nvim_treesitter#foldexpr()")
+
+			require("nvim-treesitter").setup({
+				highlight = {
+					enable = false,
+				},
+			})
+		end,
 	},
 	-- "mbbill/undotree",
 	{
