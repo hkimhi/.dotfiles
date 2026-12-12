@@ -78,3 +78,5 @@ eval "$(pyenv init - -bash)"
 
 PATH="$HOME/.local/bin:${PATH//:$HOME\/.local\/bin/}"
 export PATH
+
+setxkbmap -option caps:escape_shifted_capslock
